@@ -2,9 +2,12 @@
 
 namespace Orchid\Crud\Tests;
 
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Orchid\Crud\Requests\ActionRequest;
 use Orchid\Crud\Tests\Fixtures\PostResource;
 use Orchid\Crud\Tests\Models\Post;
+use PHPUnit\Framework\Attributes\RequiresMethod;
 
 class CrudTest extends TestCase
 {
@@ -21,6 +24,20 @@ class CrudTest extends TestCase
         parent::setUp();
 
         $this->posts = Post::factory()->count(50)->create();
+    }
+
+    #[RequiresMethod(FormRequest::class, 'model')]
+    public function testModelLookupByInputKey(): void
+    {
+        $post = $this->posts->first();
+        $request = ActionRequest::create('/', 'GET', [
+            'post_id'  => $post->getKey(),
+            'post_ids' => [$post->getKey()],
+        ]);
+
+        $this->assertTrue($post->is($request->model('post_id', Post::class)));
+        $this->assertNull($request->model('missing', Post::class));
+        $this->assertSame([$post->getKey()], $request->models('post_ids', Post::class)->modelKeys());
     }
 
     /**

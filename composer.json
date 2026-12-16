@@ -16,7 +16,7 @@
     ],
     "require": {
         "laravel/framework": "^12.0 || ^13.0",
-        "orchid/platform": "^14.0"
+        "orchid/platform": "^14.53"
     },
     "require-dev": {
         "orchestra/testbench": "^10.0 || ^11.0",
@@ -33,7 +33,6 @@
         }
     },
     "conflict": {
-        "orchid/platform": "<14.34",
         "orchid/blade-icons": "<4.2"
     },
     "scripts": {
