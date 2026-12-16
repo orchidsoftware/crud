@@ -2,6 +2,7 @@
 
 namespace Orchid\Crud\Requests;
 
+use Closure;
 use Illuminate\Support\Collection;
 use Orchid\Crud\ResourceRequest;
 
@@ -27,11 +28,12 @@ class ActionRequest extends ResourceRequest
         return null;
     }
 
-    /**
-     * @return Collection
-     */
-    public function models(): Collection
+    public function models($key = null, $modelClass = null, ?Closure $callback = null): Collection
     {
+        if ($key !== null) {
+            return parent::models($key, $modelClass, $callback);
+        }
+
         $models = collect();
 
         if ($this->has('_models')) {

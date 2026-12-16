@@ -2,6 +2,7 @@
 
 namespace Orchid\Crud;
 
+use Closure;
 use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
@@ -108,12 +109,11 @@ class ResourceRequest extends FormRequest
         return app(Arbitrator::class);
     }
 
-    /**
-     * @return Model
-     */
-    public function model(): Model
+    public function model($key = null, $modelClass = null, ?Closure $callback = null): ?Model
     {
-        return $this->resource()->getModel();
+        return $key === null
+            ? $this->resource()->getModel()
+            : parent::model($key, $modelClass, $callback);
     }
 
     /**

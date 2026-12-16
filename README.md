@@ -21,6 +21,8 @@ All fields, filters, and traits are compatible.
 
 ## Official Documentation
 
+This version supports Laravel 12 and 13.
+
 Documentation for CRUD can be found on the [orchid.software](https://orchid.software/en/docs/packages/crud/#introduction) website.
 
 

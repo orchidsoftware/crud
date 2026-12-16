@@ -15,11 +15,12 @@
         }
     ],
     "require": {
-        "orchid/platform": "^14.0"
+        "laravel/framework": "^12.0 || ^13.0",
+        "orchid/platform": "^14.53"
     },
     "require-dev": {
-        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0",
-        "phpunit/phpunit": "^10.0 || ^11.0 || ^12.0"
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0"
     },
     "autoload": {
         "psr-4": {
@@ -32,7 +33,6 @@
         }
     },
     "conflict": {
-        "orchid/platform": "<14.34",
         "orchid/blade-icons": "<4.2"
     },
     "scripts": {
