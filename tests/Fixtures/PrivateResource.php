@@ -6,8 +6,6 @@ class PrivateResource extends PostResource
 {
     /**
      * Get the permission key for the resource.
-     *
-     * @return string|null
      */
     public static function permission(): ?string
     {

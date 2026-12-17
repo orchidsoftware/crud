@@ -16,21 +16,14 @@ class WithTrashed extends Filter
         'withTrashed',
     ];
 
-    /**
-     * @return string
-     */
     public function name(): string
     {
         return 'Deleted entries';
     }
 
-    /**
-     * @param Builder $builder
-     *
-     * @return Builder
-     */
     public function run(Builder $builder): Builder
     {
+        // @phpstan-ignore method.notFound (SoftDeletes supplies this builder macro.)
         return $builder->onlyTrashed();
     }
 

@@ -14,10 +14,6 @@ class CreateScreen extends CrudScreen
 {
     /**
      * Query data.
-     *
-     * @param CreateRequest $request
-     *
-     * @return array
      */
     public function query(CreateRequest $request): array
     {
@@ -53,8 +49,6 @@ class CreateScreen extends CrudScreen
     }
 
     /**
-     * @param CreateRequest $request
-     *
      * @return RedirectResponse
      */
     public function save(CreateRequest $request)

@@ -35,7 +35,7 @@ class CrudPolicyTest extends TestCase
             'password' => Hash::make('password'),
         ]);
 
-        $user->permissions = Dashboard::getAllowAllPermission();
+        $user->setAttribute('permissions', Dashboard::getAllowAllPermission());
         $this->be($user);
     }
 

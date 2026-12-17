@@ -30,8 +30,6 @@ class CrudServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
     public function boot(ResourceFinder $finder, Arbitrator $arbitrator): void
     {
@@ -52,8 +50,6 @@ class CrudServiceProvider extends ServiceProvider
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register(): void
     {

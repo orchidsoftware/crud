@@ -6,6 +6,7 @@ namespace Orchid\Crud;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Orchid\Crud\Requests\ActionRequest;
@@ -36,7 +37,7 @@ abstract class CrudScreen extends Screen
      */
     public function __construct()
     {
-        $this->middleware(function ($request, $next) {
+        $this->middleware(function (Request $request, callable $next) {
             $this->request = app(ResourceRequest::class);
             $this->resource = $this->request->resource();
 
@@ -70,20 +71,12 @@ abstract class CrudScreen extends Screen
 
     /**
      * Determine if the entity has a given ability.
-     *
-     * @param string     $abilities
-     * @param Model|null $model
-     *
-     * @return bool
      */
     protected function can(string $abilities, ?Model $model = null): bool
     {
         return $this->request->can($abilities, $model);
     }
 
-    /**
-     * @return Collection
-     */
     protected function availableActions(): Collection
     {
         return $this->actions()
@@ -100,9 +93,6 @@ abstract class CrudScreen extends Screen
             });
     }
 
-    /**
-     * @return DropDown
-     */
     protected function actionsButtons(): DropDown
     {
         $actions = $this->availableActions();
@@ -123,19 +113,14 @@ abstract class CrudScreen extends Screen
         });
     }
 
-    /**
-     * @return Collection
-     */
     protected function actions(): Collection
     {
-        return collect($this->resource->actions())->map(function ($action) {
+        return collect($this->resource->actions())->map(function (Action|string $action) {
             return is_string($action) ? resolve($action) : $action;
         });
     }
 
     /**
-     * @param ActionRequest $request
-     *
      * @return mixed
      */
     public function action(ActionRequest $request)
@@ -160,8 +145,6 @@ abstract class CrudScreen extends Screen
     }
 
     /**
-     * @param UpdateRequest $request
-     *
      * @return RedirectResponse
      */
     public function update(UpdateRequest $request)
@@ -174,8 +157,6 @@ abstract class CrudScreen extends Screen
     }
 
     /**
-     * @param DeleteRequest $request
-     *
      * @throws Exception
      *
      * @return RedirectResponse
@@ -192,8 +173,6 @@ abstract class CrudScreen extends Screen
     }
 
     /**
-     * @param ForceDeleteRequest $request
-     *
      * @throws Exception
      *
      * @return RedirectResponse
@@ -210,8 +189,6 @@ abstract class CrudScreen extends Screen
     }
 
     /**
-     * @param RestoreRequest $request
-     *
      * @return RedirectResponse
      */
     public function restore(RestoreRequest $request)
@@ -227,11 +204,10 @@ abstract class CrudScreen extends Screen
 
     /**
      * Determine if the resource is soft deleted.
-     *
-     * @return bool
      */
     protected function isSoftDeleted(): bool
     {
+        // @phpstan-ignore property.notFound (EditScreen and ViewScreen populate $model in query.)
         return $this->resource::softDeletes() && $this->model->trashed();
     }
 }

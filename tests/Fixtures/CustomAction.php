@@ -11,8 +11,6 @@ class CustomAction extends Action
 {
     /**
      * The button of the action.
-     *
-     * @return Button
      */
     public function button(): Button
     {
@@ -26,8 +24,6 @@ class CustomAction extends Action
 
     /**
      * Perform the action on the given models.
-     *
-     * @param \Illuminate\Support\Collection $models
      */
     public function handle(Collection $models)
     {

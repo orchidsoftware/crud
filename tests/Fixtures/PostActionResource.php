@@ -6,8 +6,6 @@ class PostActionResource extends PostResource
 {
     /**
      * Get the actions available for the resource.
-     *
-     * @return array
      */
     public function actions(): array
     {

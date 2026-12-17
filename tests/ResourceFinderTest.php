@@ -14,7 +14,6 @@ class ResourceFinderTest extends TestCase
             ->setNamespace('Orchid\Crud\Tests\Fixtures')
             ->find(__DIR__ . '/Fixtures');
 
-        $this->assertIsArray($resources);
         $this->assertContains(PostResource::class, $resources);
         $this->assertNotContains(ExampleAbstractResource::class, $resources);
     }
@@ -26,7 +25,6 @@ class ResourceFinderTest extends TestCase
             ->setNamespace('Orchid\Crud\Tests\Fixtures')
             ->find(__DIR__ . '/'.time());
 
-        $this->assertIsArray($resources);
-        $this->assertEmpty($resources);
+        $this->assertSame([], $resources);
     }
 }

@@ -11,7 +11,7 @@ use Orchid\Screen\Fields\CheckBox;
 class ActionTest extends TestCase
 {
     /**
-     * @var Post[]
+     * @var \Illuminate\Database\Eloquent\Collection<int, Post>
      */
     protected $posts;
 

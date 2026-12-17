@@ -30,9 +30,6 @@ class DefaultSorted extends Filter
 
     /**
      * Filter constructor.
-     *
-     * @param string      $sortOrder
-     * @param string|null $sortColumn
      */
     public function __construct(?string $sortColumn = null, string $sortOrder = 'asc')
     {
@@ -42,21 +39,14 @@ class DefaultSorted extends Filter
         $this->sortOrder = $sortOrder;
     }
 
-    /**
-     * @return string
-     */
     public function name(): string
     {
         return '';
     }
 
-    /**
-     * @param Builder $builder
-     *
-     * @return Builder
-     */
     public function run(Builder $builder): Builder
     {
+        // @phpstan-ignore method.notFound (Arbitrator requires Filterable on resource models.)
         return $builder->defaultSort(
             $this->sortColumn ?? $builder->getModel()->getKeyName(),
             $this->sortOrder

@@ -33,8 +33,6 @@ class ResourceCommand extends GeneratorCommand
 
     /**
      * Get the stub file for the generator.
-     *
-     * @return string
      */
     protected function getStub(): string
     {
@@ -45,10 +43,8 @@ class ResourceCommand extends GeneratorCommand
      * Get the default namespace for the class.
      *
      * @param string $rootNamespace
-     *
-     * @return string
      */
-    protected function getDefaultNamespace($rootNamespace): string
+    protected function getDefaultNamespace(mixed $rootNamespace): string
     {
         return $rootNamespace . '\Orchid\Resources';
     }
@@ -65,41 +61,22 @@ class ResourceCommand extends GeneratorCommand
         ];
     }
 
-    /**
-     * @param string $model
-     *
-     * @return string
-     */
     protected function detectModel(string $model): string
     {
-        $rootNamespace = $this->laravel->getNamespace();
+        $class = $this->laravel->getNamespace() . 'Models\\' . $model;
 
-        $withFolder = $rootNamespace . 'Models\\' . $model;
-        $withoutFolder = $rootNamespace . 'Models\\' . $model;
-
-        if (class_exists($withFolder)) {
-            return '\\' . $withFolder . '::class';
-        }
-
-        if (class_exists($withoutFolder)) {
-            return '\\' . $withoutFolder . '::class';
-        }
-
-        return "''";
+        return class_exists($class) ? '\\' . $class . '::class' : "''";
     }
 
-    /**
-     * @return string
-     */
     public function detectModelForNameResource(): string
     {
-        $detectModelForName = Str::of($this->argument('name'));
+        $name = Str::of($this->argument('name'));
 
-        if ($detectModelForName->endsWith('Resource')) {
-            $detectModelForName = $detectModelForName->replaceLast('Resource', '');
+        if ($name->endsWith('Resource')) {
+            $name = $name->replaceLast('Resource', '');
         }
 
-        return $this->detectModel($detectModelForName);
+        return $this->detectModel($name);
     }
 
     /**
@@ -111,11 +88,12 @@ class ResourceCommand extends GeneratorCommand
      *
      * @return string
      */
-    protected function buildClass($name)
+    protected function buildClass(mixed $name)
     {
-        $model = $this->option('model') === null
+        $option = $this->option('model');
+        $model = $option === null
             ? $this->detectModelForNameResource()
-            : $this->detectModel($this->option('model'));
+            : $this->detectModel($option);
 
         return Str::of(parent::buildClass($name))->replace('{{ namespacedModel }}', $model);
     }

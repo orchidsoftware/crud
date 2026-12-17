@@ -30,11 +30,11 @@ class ResourceRequest extends FormRequest
     public function attributes(): array
     {
         return collect($this->model)->keys()
-            ->mapWithKeys(function ($key) {
+            ->mapWithKeys(function (int|string $key) {
                 return [$key => $key];
             })
             ->merge($this->resource()->attributes())
-            ->mapWithKeys(function ($value, $key) {
+            ->mapWithKeys(function (mixed $value, int|string $key) {
                 return [ResourceFields::PREFIX . '.' . $key => $value];
             })
             ->toArray();
@@ -42,8 +42,6 @@ class ResourceRequest extends FormRequest
 
     /**
      * Validate the class instance.
-     *
-     * @return void
      */
     protected function prepareForValidation(): void
     {
@@ -57,7 +55,7 @@ class ResourceRequest extends FormRequest
     public function messages():array
     {
         return collect($this->resource()->messages())
-            ->mapWithKeys(function ($value, $key) {
+            ->mapWithKeys(function (mixed $value, int|string $key) {
                 return [ResourceFields::PREFIX . '.' . $key => $value];
             })->toArray();
     }
@@ -91,8 +89,6 @@ class ResourceRequest extends FormRequest
 
     /**
      * Find the resource instance for the request.
-     *
-     * @return Resource
      */
     public function resource(): Resource
     {
@@ -101,16 +97,16 @@ class ResourceRequest extends FormRequest
         );
     }
 
-    /**
-     * @return Arbitrator
-     */
     public function arbitrator(): Arbitrator
     {
         return app(Arbitrator::class);
     }
 
-    public function model($key = null, $modelClass = null, ?Closure $callback = null): ?Model
-    {
+    public function model(
+        mixed $key = null,
+        mixed $modelClass = null,
+        ?Closure $callback = null
+    ): ?Model {
         return $key === null
             ? $this->resource()->getModel()
             : parent::model($key, $modelClass, $callback);
@@ -118,8 +114,6 @@ class ResourceRequest extends FormRequest
 
     /**
      * Find the model instance for the request.
-     *
-     * @return Model|null
      */
     public function findModel(): ?Model
     {
@@ -145,19 +139,21 @@ class ResourceRequest extends FormRequest
 
         return $query
             ->with($this->resource()->with())
+            // @phpstan-ignore method.notFound (Arbitrator requires the Filterable scopes on resource models.)
             ->filters()
             ->filtersApply($this->resource()->filters())
             ->paginate($this->resource()->perPage());
     }
 
     /**
-     * @return Model
+     * @return \Illuminate\Database\Eloquent\Builder<Model>
      */
     protected function getModelQuery()
     {
         $query = $this->resource()->modelQuery($this, $this->model());
 
         if ($this->resource()->softDeletes()) {
+            // @phpstan-ignore method.notFound (SoftDeletes registers this builder macro.)
             $query = $query->withTrashed();
         }
 
@@ -166,21 +162,14 @@ class ResourceRequest extends FormRequest
 
     /**
      * Determine if the entity has a given ability.
-     *
-     * @param string     $abilities
-     * @param Model|null $model
-     *
-     * @return bool
      */
     public function can(string $abilities, ?Model $model = null): bool
     {
-        if ($model === null) {
-            $model = $this->route('id') === null
-                ? $this->model()
-                : $this->findModelOrFail();
-        }
+        $subject = $model ?? ($this->route('id') === null
+            ? $this->model()
+            : $this->findModelOrFail());
 
-        if (Gate::getPolicyFor($model) === null) {
+        if (Gate::getPolicyFor($subject) === null) {
             return true;
         }
 
@@ -191,6 +180,6 @@ class ResourceRequest extends FormRequest
             return false;
         }
 
-        return $this->user()->can($abilities, $model);
+        return $user->can($abilities, $subject);
     }
 }

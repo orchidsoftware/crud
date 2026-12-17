@@ -8,7 +8,7 @@ use Orchid\Crud\Tests\Models\Post;
 class PaginationTest extends TestCase
 {
     /**
-     * @var Post[]
+     * @var \Illuminate\Database\Eloquent\Collection<int, Post>
      */
     protected $posts;
 

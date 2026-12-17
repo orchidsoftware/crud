@@ -20,8 +20,6 @@ class ResourceFinder
 
     /**
      * IconFinder constructor.
-     *
-     * @param Finder $finder
      */
     public function __construct(Finder $finder)
     {
@@ -29,11 +27,6 @@ class ResourceFinder
         $this->namespace = app()->getNamespace();
     }
 
-    /**
-     * @param string $namespace
-     *
-     * @return ResourceFinder
-     */
     public function setNamespace(string $namespace): ResourceFinder
     {
         $this->namespace = $namespace;
@@ -41,11 +34,6 @@ class ResourceFinder
         return $this;
     }
 
-    /**
-     * @param string $directory
-     *
-     * @return array
-     */
     public function find(string $directory): array
     {
         try {
@@ -54,7 +42,7 @@ class ResourceFinder
                 ->followLinks()
                 ->in($directory)
                 ->files();
-        } catch (\Exception $exception) {
+        } catch (\Exception) {
             return [];
         }
 
@@ -74,12 +62,6 @@ class ResourceFinder
             ->toArray();
     }
 
-    /**
-     * @param string      $directory
-     * @param SplFileInfo $file
-     *
-     * @return string
-     */
     private function resolveFileToClass(string $directory, SplFileInfo $file): string
     {
         return $this->namespace . str_replace(

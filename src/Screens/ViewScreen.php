@@ -20,10 +20,6 @@ class ViewScreen extends CrudScreen
 
     /**
      * Query data.
-     *
-     * @param ViewRequest $request
-     *
-     * @return array
      */
     public function query(ViewRequest $request): array
     {
