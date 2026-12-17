@@ -1,0 +1,24 @@
+name: Coverage
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    if: github.ref != 'refs/heads/master'
+    uses: orchidsoftware/.github/.github/workflows/coverage.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      minimum: &minimum 90
+      php: '8.5'
+
+  badge:
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
+    uses: orchidsoftware/.github/.github/workflows/coverage.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      minimum: *minimum
+      php: '8.5'
+      badge: true

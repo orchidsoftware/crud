@@ -1,0 +1,25 @@
+name: Quality
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  composer:
+    uses: orchidsoftware/.github/.github/workflows/composer-validate.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      php: '8.5'
+
+  phploc:
+    uses: orchidsoftware/.github/.github/workflows/phploc.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+
+  typos:
+    uses: orchidsoftware/.github/.github/workflows/typos.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+
+  semgrep:
+    uses: orchidsoftware/.github/.github/workflows/semgrep.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+
+  dependencies:
+    if: github.event_name == 'pull_request'
+    uses: orchidsoftware/.github/.github/workflows/dependency-review.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1

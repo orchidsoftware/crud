@@ -4,6 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/orchidsoftware/crud/actions"><img src="https://github.com/orchidsoftware/crud/workflows/Tests/badge.svg" alt="Tests"></a>
+<a href="https://github.com/orchidsoftware/crud/actions/workflows/coverage.yml"><img src="https://raw.githubusercontent.com/orchidsoftware/crud/master/.github/badges/coverage.svg" alt="Coverage"></a>
 <a href="https://opencollective.com/orchid"><img src="https://img.shields.io/opencollective/all/orchid" alt="Open Collective backers and sponsors"></a>
 <a href="https://packagist.org/packages/orchid/crud"><img alt="Packagist" src="https://img.shields.io/packagist/dt/orchid/crud.svg"></a>
 <a href="https://packagist.org/packages/orchid/crud"><img alt="Packagist Version" src="https://img.shields.io/packagist/v/orchid/crud.svg"></a>

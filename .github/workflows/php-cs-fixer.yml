@@ -7,4 +7,4 @@ permissions:
 
 jobs:
   php-cs-fixer:
-    uses: orchidsoftware/.github/.github/workflows/php-cs-fixer.yml@v1
+    uses: orchidsoftware/.github/.github/workflows/php-cs-fixer.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
