@@ -21,8 +21,7 @@ class ResourceFields extends Rows
      */
     public function __construct(
         private readonly array $fields,
-    )
-    {
+    ) {
     }
 
     /**

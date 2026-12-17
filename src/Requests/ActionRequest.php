@@ -31,8 +31,7 @@ class ActionRequest extends ResourceRequest
         mixed $key = null,
         mixed $modelClass = null,
         ?Closure $callback = null
-    ): Collection
-    {
+    ): Collection {
         if ($key !== null) {
             return parent::models($key, $modelClass, $callback);
         }

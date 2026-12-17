@@ -106,8 +106,7 @@ class ResourceRequest extends FormRequest
         mixed $key = null,
         mixed $modelClass = null,
         ?Closure $callback = null
-    ): ?Model
-    {
+    ): ?Model {
         return $key === null
             ? $this->resource()->getModel()
             : parent::model($key, $modelClass, $callback);
