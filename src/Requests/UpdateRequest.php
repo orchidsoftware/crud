@@ -19,8 +19,6 @@ class UpdateRequest extends CreateRequest
 
     /**
      * Validate the class instance.
-     *
-     * @return void
      */
     protected function prepareForValidation(): void
     {
@@ -33,8 +31,6 @@ class UpdateRequest extends CreateRequest
 
     /**
      * Determine if the model has been updated since it was retrieved.
-     *
-     * @return bool
      */
     protected function hasBeenUpdatedSinceRetrieval(): bool
     {

@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\RequiresMethod;
 class CrudTest extends TestCase
 {
     /**
-     * @var Post[]
+     * @var \Illuminate\Database\Eloquent\Collection<int, Post>
      */
     protected $posts;
 

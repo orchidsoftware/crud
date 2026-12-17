@@ -7,7 +7,7 @@ use Illuminate\Validation\Rule;
 use Orchid\Crud\Filters\DefaultSorted;
 use Orchid\Crud\Resource;
 use Orchid\Crud\Tests\Models\Post;
-use Orchid\Screen\Field;
+use Orchid\Screen\Contracts\Fieldable;
 use Orchid\Screen\Fields\Group;
 use Orchid\Screen\Fields\Input;
 use Orchid\Screen\Fields\TextArea;
@@ -38,7 +38,7 @@ class PostResource extends Resource
     }
 
     /**
-     * @return Field[]
+     * @return Fieldable[]
      */
     public function fields(): array
     {
@@ -66,8 +66,6 @@ class PostResource extends Resource
 
     /**
      * Indicates whether should check for modifications between viewing and updating a resource.
-     *
-     * @return bool
      */
     public static function trafficCop(): bool
     {
@@ -76,10 +74,6 @@ class PostResource extends Resource
 
     /**
      * Get the validation rules that apply to save/update.
-     *
-     * @param Model $model
-     *
-     * @return array
      */
     public function rules(Model $model): array
     {

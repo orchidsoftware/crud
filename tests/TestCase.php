@@ -73,9 +73,6 @@ class TestCase extends Orchestra
         ]);
     }
 
-    /**
-     * @return ResourceFinder
-     */
     protected function getResourceFinder(): ResourceFinder
     {
         return app(ResourceFinder::class);
@@ -111,8 +108,6 @@ class TestCase extends Orchestra
 
     /**
      * Set the URL of the previous request.
-     *
-     * @param string $url
      *
      * @return $this
      */

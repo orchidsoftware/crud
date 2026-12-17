@@ -25,10 +25,13 @@ class ActionRequest extends ResourceRequest
      */
     public function withValidator()
     {
-        return null;
     }
 
-    public function models($key = null, $modelClass = null, ?Closure $callback = null): Collection
+    public function models(
+        mixed $key = null,
+        mixed $modelClass = null,
+        ?Closure $callback = null
+    ): Collection
     {
         if ($key !== null) {
             return parent::models($key, $modelClass, $callback);

@@ -16,10 +16,6 @@ class ListScreen extends CrudScreen
 {
     /**
      * Query data.
-     *
-     * @param IndexRequest $request
-     *
-     * @return array
      */
     public function query(IndexRequest $request): array
     {
@@ -38,7 +34,7 @@ class ListScreen extends CrudScreen
         return [
             $this->actionsButtons(),
             Link::make($this->resource::createButtonLabel())
-                ->route('platform.resource.create', $this->resource::uriKey())
+                ->route('platform.resource.create', [$this->resource::uriKey()])
                 ->canSee($this->can('create'))
                 ->icon('bs.plus-circle'),
         ];
@@ -81,11 +77,6 @@ class ListScreen extends CrudScreen
         ];
     }
 
-    /**
-     * @param Model $model
-     *
-     * @return Group
-     */
     private function getTableActions(Model $model): Group
     {
         return Group::make([

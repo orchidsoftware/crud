@@ -18,10 +18,6 @@ class EditScreen extends CrudScreen
 
     /**
      * Query data.
-     *
-     * @param UpdateRequest $request
-     *
-     * @return array
      */
     public function query(UpdateRequest $request): array
     {

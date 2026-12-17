@@ -11,6 +11,21 @@ jobs:
     with:
       php: '8.5'
 
+  phpstan:
+    uses: orchidsoftware/.github/.github/workflows/phpstan.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      php: '8.5'
+
+  rector:
+    uses: orchidsoftware/.github/.github/workflows/rector.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      php: '8.5'
+
+  soda:
+    uses: orchidsoftware/.github/.github/workflows/soda.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+    with:
+      php: '8.5'
+
   phploc:
     uses: orchidsoftware/.github/.github/workflows/phploc.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
 

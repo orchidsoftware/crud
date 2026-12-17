@@ -16,8 +16,6 @@ class PostCustomErrorMessageResource extends PostResource
 
     /**
      * Get custom attributes for validator errors.
-     *
-     * @return array
      */
     public function attributes(): array
     {

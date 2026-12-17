@@ -19,8 +19,12 @@
         "orchid/platform": "^14.53"
     },
     "require-dev": {
+        "cosmira/soda": "^3.0",
+        "larastan/larastan": "^3.14",
         "orchestra/testbench": "^10.0 || ^11.0",
-        "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0"
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0",
+        "rector/rector": "^2.9"
     },
     "autoload": {
         "psr-4": {

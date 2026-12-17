@@ -30,15 +30,13 @@ class Arbitrator
     /**
      * Register the given resources.
      *
-     * @param string[] $resources
-     *
-     * @return Arbitrator
+     * @param (class-string<Resource>|Resource)[] $resources
      */
     public function resources(array $resources): Arbitrator
     {
         $this->resources = $this->resources
             ->merge($resources)
-            ->map(function ($resource) {
+            ->map(function (Resource|string $resource) {
                 return is_string($resource) ? app($resource) : $resource;
             })
             ->map(function (Resource $resource) {
@@ -48,22 +46,21 @@ class Arbitrator
         return $this;
     }
 
-    /**
-     * @param \Orchid\Crud\Resource $resource
-     *
-     * @return \Orchid\Crud\Resource
-     */
     public function checkResource(Resource $resource): Resource
     {
         $isEloquent = is_subclass_of($resource::$model, Model::class);
 
-        abort_unless($isEloquent, 501, sprintf('The resource "%s" must specify the Eloquent class to generate.', get_class($resource)));
+        abort_unless($isEloquent, 501, sprintf(
+            'The resource "%s" must specify the Eloquent class to generate.', $resource::class
+        ));
 
         $exist = collect(trait_uses_recursive($resource::$model))->has([
             Filterable::class,
         ]);
 
-        abort_unless($exist, 501, sprintf('The model "%s" must have the required orchid/platform traits.', $resource::$model));
+        abort_unless($exist, 501, sprintf(
+            'The model "%s" must have the required orchid/platform traits.', $resource::$model
+        ));
 
         return $resource;
     }
@@ -74,15 +71,11 @@ class Arbitrator
     public function boot(): void
     {
         $this->resources
-            ->sort(function (Resource $resource) {
-                return [$resource::sort(), $resource::label()];
+            ->sort(function (Resource $left, Resource $right) {
+                return ($left::sort() <=> $right::sort()) ?: strnatcmp($left::label(), $right::label());
             })
             ->values()
-            ->sort(function ($resource, $resource2) {
-                return strnatcmp($resource::label(), $resource2::label());
-            })
-            ->values()
-            ->each(function (Resource $resource, $key) {
+            ->each(function (Resource $resource, int $key) {
                 $this
                     ->registerPermission($resource)
                     ->registerMenu($resource, $key);
@@ -90,8 +83,6 @@ class Arbitrator
     }
 
     /**
-     * @param string $key
-     *
      * @return Resource|null
      */
     public function find(string $key): ?Resource
@@ -101,11 +92,6 @@ class Arbitrator
         })->first();
     }
 
-    /**
-     * @param string $key
-     *
-     * @return Resource
-     */
     public function findOrFail(string $key): Resource
     {
         $resource = $this->find($key);
@@ -117,9 +103,6 @@ class Arbitrator
 
     /**
      * @param Resource $resource
-     * @param int      $key
-     *
-     * @return Arbitrator
      */
     private function registerMenu(Resource $resource, int $key): Arbitrator
     {
@@ -131,14 +114,14 @@ class Arbitrator
             $title = Menu::make()
                 ->canSee($key === 0)
                 ->title(__('Resources'))
-                ->sort($resource::sort());
+                ->sort((int) $resource::sort());
 
             $menu = Menu::make($resource::label())
                 ->icon($resource::icon())
                 ->route('platform.resource.list', [$resource::uriKey()])
                 ->active($this->activeMenu($resource))
                 ->permission($resource::permission())
-                ->sort($resource::sort());
+                ->sort((int) $resource::sort());
 
             Dashboard::registerMenuElement($title);
             Dashboard::registerMenuElement($menu);
@@ -149,8 +132,6 @@ class Arbitrator
 
     /**
      * @param Resource $resource
-     *
-     * @return Arbitrator
      */
     private function registerPermission(Resource $resource): Arbitrator
     {
@@ -158,9 +139,7 @@ class Arbitrator
             return $this;
         }
 
-        $exist = Dashboard::getPermission()->flatten(1)->map(function ($permission) {
-            return $permission['slug'];
-        })->contains($resource::permission());
+        $exist = Dashboard::getPermission()->flatten(1)->pluck('slug')->contains($resource::permission());
 
         if ($exist === true) {
             return $this;
@@ -176,8 +155,6 @@ class Arbitrator
 
     /**
      * @param Resource $resource
-     *
-     * @return array
      */
     private function activeMenu(Resource $resource): array
     {

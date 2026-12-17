@@ -112,6 +112,33 @@ class ArbitratorTest extends TestCase
         $this->assertNull($permission);
     }
 
+    public function testResourceWeightTakesPrecedenceOverLabel(): void
+    {
+        $priority = new class extends PostResource {
+            public static function sort(): string
+            {
+                return '10';
+            }
+
+            public static function label(): string
+            {
+                return 'Zebra';
+            }
+
+            public static function permission(): string
+            {
+                return 'priority';
+            }
+        };
+
+        (new Arbitrator())->resources([PrivateResource::class, $priority])->boot();
+
+        $this->assertSame(
+            ['priority', 'private-resource'],
+            array_column(Dashboard::getPermission()->get('CRUD'), 'slug')
+        );
+    }
+
     public function testErrorMessageForResourceWithoutModel(): void
     {
         $arbitrator = app(Arbitrator::class);

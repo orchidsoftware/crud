@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
-use Orchid\Screen\Field;
+use Orchid\Screen\Contracts\Fieldable;
 use Orchid\Screen\Sight;
 use Orchid\Screen\TD;
 
@@ -22,8 +22,6 @@ abstract class Resource
 
     /**
      * Get the displayable label of the resource.
-     *
-     * @return string
      */
     public static function label(): string
     {
@@ -36,8 +34,6 @@ abstract class Resource
 
     /**
      * Get the resource should be displayed in the navigation
-     *
-     * @return bool
      */
     public static function displayInNavigation(): bool
     {
@@ -48,8 +44,6 @@ abstract class Resource
      * Get the number of models to return per page
      *
      * @throws \Illuminate\Contracts\Container\BindingResolutionException
-     *
-     * @return int
      */
     public static function perPage(): int
     {
@@ -58,8 +52,6 @@ abstract class Resource
 
     /**
      * Get the displayable icon of the resource.
-     *
-     * @return string
      */
     public static function icon(): string
     {
@@ -68,12 +60,10 @@ abstract class Resource
 
     /**
      * Get the displayable sort of the resource.
-     *
-     * @return string
      */
     public static function sort(): string
     {
-        return 2000;
+        return '2000';
     }
 
     /**
@@ -86,7 +76,7 @@ abstract class Resource
     /**
      * Get the fields displayed by the resource.
      *
-     * @return Field[]
+     * @return Fieldable[]
      */
     abstract public function fields(): array;
 
@@ -99,8 +89,6 @@ abstract class Resource
 
     /**
      * Get the URI key for the resource.
-     *
-     * @return string
      */
     public static function uriKey(): string
     {
@@ -109,8 +97,6 @@ abstract class Resource
 
     /**
      * Get the permission key for the resource.
-     *
-     * @return string|null
      */
     public static function permission(): ?string
     {
@@ -119,8 +105,6 @@ abstract class Resource
 
     /**
      * The underlying model resource instance.
-     *
-     * @return Model
      */
     public function getModel(): Model
     {
@@ -129,17 +113,12 @@ abstract class Resource
 
     /**
      * Get the displayable singular label of the resource.
-     *
-     * @return string
      */
     public static function singularLabel(): string
     {
         return Str::of(static::nameWithoutResource())->snake(' ')->title()->singular();
     }
 
-    /**
-     * @return string
-     */
     public static function nameWithoutResource(): string
     {
         return Str::of(static::class)
@@ -152,8 +131,6 @@ abstract class Resource
 
     /**
      * Get the text for the create resource button.
-     *
-     * @return string|null
      */
     public static function createButtonLabel(): string
     {
@@ -162,8 +139,6 @@ abstract class Resource
 
     /**
      * Get the text for the create resource toast.
-     *
-     * @return string
      */
     public static function createToastMessage(): string
     {
@@ -172,8 +147,6 @@ abstract class Resource
 
     /**
      * Get the text for the update resource button.
-     *
-     * @return string
      */
     public static function updateButtonLabel(): string
     {
@@ -182,8 +155,6 @@ abstract class Resource
 
     /**
      * Get the text for the update resource toast.
-     *
-     * @return string
      */
     public static function updateToastMessage(): string
     {
@@ -192,8 +163,6 @@ abstract class Resource
 
     /**
      * Get the text for the delete resource button.
-     *
-     * @return string
      */
     public static function deleteButtonLabel(): string
     {
@@ -202,8 +171,6 @@ abstract class Resource
 
     /**
      * Get the text for the delete resource toast.
-     *
-     * @return string
      */
     public static function deleteToastMessage(): string
     {
@@ -212,8 +179,6 @@ abstract class Resource
 
     /**
      * Get the text for the save resource button.
-     *
-     * @return string
      */
     public static function saveButtonLabel(): string
     {
@@ -222,8 +187,6 @@ abstract class Resource
 
     /**
      * Get the text for the restore resource button.
-     *
-     * @return string
      */
     public static function restoreButtonLabel(): string
     {
@@ -232,8 +195,6 @@ abstract class Resource
 
     /**
      * Get the text for the restore resource toast.
-     *
-     * @return string
      */
     public static function restoreToastMessage(): string
     {
@@ -242,12 +203,11 @@ abstract class Resource
 
     /**
      * Get the text for Traffic Cop error.
-     *
-     * @return string
      */
     public static function trafficCopMessage(): string
     {
-        return __('Since the :resource was edited, its values have changed. Refresh the page to see them or click ":button" again to replace them.', [
+        return __('Since the :resource was edited, its values have changed. '.
+            'Refresh the page to see them or click ":button" again to replace them.', [
             'resource' => static::singularLabel(),
             'button'   => self::updateButtonLabel(),
         ]);
@@ -255,8 +215,6 @@ abstract class Resource
 
     /**
      * Get the text for the list breadcrumbs.
-     *
-     * @return string
      */
     public static function listBreadcrumbsMessage(): string
     {
@@ -265,8 +223,6 @@ abstract class Resource
 
     /**
      * Get the text for the create breadcrumbs.
-     *
-     * @return string
      */
     public static function createBreadcrumbsMessage(): string
     {
@@ -275,8 +231,6 @@ abstract class Resource
 
     /**
      * Get the text for the edit breadcrumbs.
-     *
-     * @return string
      */
     public static function editBreadcrumbsMessage(): string
     {
@@ -285,8 +239,6 @@ abstract class Resource
 
     /**
      * Get the descriptions for the screen.
-     *
-     * @return null|string
      */
     public static function description(): ?string
     {
@@ -295,8 +247,6 @@ abstract class Resource
 
     /**
      * Get the text when there are no resources for the action.
-     *
-     * @return string
      */
     public static function emptyResourceForAction(): string
     {
@@ -305,10 +255,6 @@ abstract class Resource
 
     /**
      * Get the validation rules that apply to save/update.
-     *
-     * @param Model $model
-     *
-     * @return array
      */
     public function rules(Model $model): array
     {
@@ -317,8 +263,6 @@ abstract class Resource
 
     /**
      * Get the error messages for the defined validation rules.
-     *
-     * @return array
      */
     public function messages(): array
     {
@@ -327,8 +271,6 @@ abstract class Resource
 
     /**
      * Get custom attributes for validator errors.
-     *
-     * @return array
      */
     public function attributes(): array
     {
@@ -337,8 +279,6 @@ abstract class Resource
 
     /**
      * Get the filters available for the resource.
-     *
-     * @return array
      */
     public function filters(): array
     {
@@ -347,8 +287,6 @@ abstract class Resource
 
     /**
      * Get relationships that should be eager loaded when performing an index query.
-     *
-     * @return array
      */
     public function with(): array
     {
@@ -357,8 +295,6 @@ abstract class Resource
 
     /**
      * Get the actions available for the resource.
-     *
-     * @return array
      */
     public function actions(): array
     {
@@ -367,8 +303,6 @@ abstract class Resource
 
     /**
      * Indicates whether should check for modifications between viewing and updating a resource.
-     *
-     * @return bool
      */
     public static function trafficCop(): bool
     {
@@ -377,10 +311,6 @@ abstract class Resource
 
     /**
      * Action to query one model
-     *
-     * @param Model $model
-     *
-     * @return Model $model
      */
     public function modelQuery(ResourceRequest $request, Model $model): Builder
     {
@@ -389,11 +319,6 @@ abstract class Resource
 
     /**
      * Action to query models list
-     *
-     * @param \Orchid\Crud\ResourceRequest $request
-     * @param Model                        $model
-     *
-     * @return \Illuminate\Database\Eloquent\Builder $model
      */
     public function paginationQuery(ResourceRequest $request, Model $model): Builder
     {
@@ -402,8 +327,6 @@ abstract class Resource
 
     /**
      * Determine if this resource uses soft deletes.
-     *
-     * @return bool
      */
     public static function softDeletes(): bool
     {
@@ -412,9 +335,6 @@ abstract class Resource
 
     /**
      * Action to create and update the model
-     *
-     * @param ResourceRequest $request
-     * @param Model           $model
      */
     public function save(ResourceRequest $request, Model $model): void
     {
@@ -429,8 +349,6 @@ abstract class Resource
 
     /**
      * Action to delete a model
-     *
-     * @param Model $model
      *
      * @throws Exception
      */
@@ -447,8 +365,6 @@ abstract class Resource
 
     /**
      * Action to restore a model
-     *
-     * @param Model $model
      */
     public function restore(Model $model): void
     {
@@ -458,31 +374,22 @@ abstract class Resource
             return;
         }
 
+        // @phpstan-ignore method.notFound (SoftDeletes supplies restore on soft-deletable resources.)
         $model->restore();
     }
 
     /**
      * Action to Force delete a model
      *
-     * @param Model $model
-     *
      * @throws Exception
      */
     public function forceDelete(Model $model): void
     {
-        if (method_exists(self::class, 'onForceDelete')) {
-            static::onForceDelete($model);
-
-            return;
-        }
-
         $model->forceDelete();
     }
 
     /**
      * Determines whether the actions block should be shown in the table.
-     *
-     * @return bool
      */
     public function canShowTableActions(): bool
     {

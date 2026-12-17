@@ -3,33 +3,32 @@
 namespace Orchid\Crud\Layouts;
 
 use Orchid\Screen\Builder;
-use Orchid\Screen\Field;
+use Orchid\Screen\Contracts\Fieldable;
 use Orchid\Screen\Layouts\Rows;
 use Orchid\Screen\Repository;
 
 class ResourceFields extends Rows
 {
-    public const PREFIX = 'model';
-
     /**
-     * @var Field[]
+     * Request key containing the editable model attributes.
      */
-    private $fields;
+    public const PREFIX = 'model';
 
     /**
      * ResourceFields constructor.
      *
-     * @param Field[] $fields
+     * @param Fieldable[] $fields
      */
-    public function __construct(array $fields)
+    public function __construct(
+        private readonly array $fields,
+    )
     {
-        $this->fields = $fields;
     }
 
     /**
      * Get the fields elements to be displayed.
      *
-     * @return Field[]
+     * @return Fieldable[]
      */
     protected function fields(): array
     {
@@ -37,8 +36,6 @@ class ResourceFields extends Rows
     }
 
     /**
-     * @param Repository $repository
-     *
      * @throws \Throwable
      *
      * @return \Illuminate\View\View

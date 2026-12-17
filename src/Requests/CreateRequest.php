@@ -30,7 +30,7 @@ class CreateRequest extends ResourceRequest
         $rules = $this->resource()->rules($model);
 
         return collect($rules)
-            ->mapWithKeys(function ($value, $key) {
+            ->mapWithKeys(function (mixed $value, int|string $key) {
                 return [ResourceFields::PREFIX . '.' . $key => $value];
             })
             ->toArray();
